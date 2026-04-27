@@ -23,7 +23,7 @@ class User(db.Model):
             "email": self.email,
         }
 
-class Favorites(db.Model):
+class Favorite(db.Model):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey('user.id'), nullable=False)
     tipo: Mapped[TipoEnum] = mapped_column(SQLAlchemyEnum(TipoEnum), nullable=False)
